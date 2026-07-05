@@ -6,7 +6,11 @@ const INITIAL_HEX = '#34495e';
 const INITIAL_RGB = 'rgb(52, 73, 94)';
 const ERROR_COLOR = '#E53935';
 
-export const ColorConverter: React.FC = () => {
+interface ColorConverterProps {
+  onChangeBg: (hex: string) => void;
+}
+
+export const ColorConverter = ({ onChangeBg }: ColorConverterProps) => {
   const [inputValue, setInputValue] = useState<string>(INITIAL_HEX);
   const [displayText, setDisplayText] = useState<string>(INITIAL_RGB);
   const [isError, setIsError] = useState<boolean>(false);
@@ -29,18 +33,18 @@ export const ColorConverter: React.FC = () => {
 
         setDisplayText(rgbString);
         setIsError(false);
-        document.body.style.backgroundColor = value;
+        onChangeBg(value);
         setLastValidHex(value);
         setLastValidRgb(rgbString);
       } else {
         setDisplayText('Ошибка!');
         setIsError(true);
-        document.body.style.backgroundColor = ERROR_COLOR;
+        onChangeBg(ERROR_COLOR);
       }
     } else {
       setDisplayText(lastValidRgb);
       setIsError(false);
-      document.body.style.backgroundColor = lastValidHex;
+      onChangeBg(lastValidHex);
     }
   };
 
@@ -51,6 +55,7 @@ export const ColorConverter: React.FC = () => {
         className="input-field"
         value={inputValue}
         onChange={handleChange}
+        maxLength={7}
         placeholder="Введите код цвета..."
       />
       <span className={`result ${isError ? 'error' : ''}`}>
